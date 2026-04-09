@@ -1,0 +1,280 @@
+.gsPage {
+  min-height: 100svh;
+  padding: clamp(20px, 3vw, 42px);
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(1200px 720px at 85% 88%, rgba(120, 166, 255, 0.28), transparent 60%),
+    radial-gradient(720px 420px at 18% 70%, rgba(166, 210, 255, 0.16), transparent 62%),
+    linear-gradient(120deg, #d2e0ff 0%, #c8d8f8 28%, #c0d0f2 65%, #b8c8e9 100%);
+}
+
+.gsShell {
+  width: min(1200px, 96vw);
+  border-radius: 28px;
+  padding: clamp(14px, 1.8vw, 20px);
+  background: linear-gradient(145deg, rgba(247, 251, 255, 0.65), rgba(233, 242, 255, 0.26));
+  backdrop-filter: blur(8px);
+  box-shadow: 0 35px 70px rgba(47, 75, 125, 0.2);
+  display: grid;
+  grid-template-columns: 1.62fr 0.88fr;
+  gap: clamp(14px, 2vw, 20px);
+}
+
+.gsBoard {
+  position: relative;
+  border-radius: 22px;
+  padding: clamp(12px, 1.7vw, 18px);
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.42), rgba(237, 244, 255, 0.25));
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.gsTopRow {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.2vw, 16px);
+  margin-bottom: 10px;
+}
+
+.gsOpenPanel {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: 1px solid rgba(96, 119, 164, 0.36);
+  background: rgba(255, 255, 255, 0.62);
+  color: #23375c;
+  border-radius: 10px;
+  font-size: 12px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.gsTimezone {
+  border: 1px solid rgba(104, 122, 164, 0.35);
+  background: rgba(255, 255, 255, 0.38);
+  color: #2c4066;
+  border-radius: 10px;
+  font-size: 12px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.gsDays {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.gsDay {
+  text-align: center;
+  display: grid;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.gsDayShort {
+  font-size: 11px;
+  font-weight: 700;
+  color: #283650;
+  letter-spacing: 0.02em;
+}
+
+.gsDayDate {
+  font-size: clamp(20px, 2.2vw, 32px);
+  color: #1f2f4d;
+  line-height: 1;
+}
+
+.gsDayDate.isActive {
+  width: 38px;
+  height: 38px;
+  margin: 0 auto;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #1f262f;
+  box-shadow: 0 6px 12px rgba(12, 18, 28, 0.25);
+}
+
+.gsGridWrap {
+  display: grid;
+  grid-template-columns: 68px 1fr;
+  gap: 8px;
+}
+
+.gsTimes {
+  display: grid;
+  grid-template-rows: repeat(10, 1fr);
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.gsTime {
+  font-size: 12px;
+  color: #314364;
+  display: flex;
+  align-items: center;
+}
+
+.gsGrid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(10, minmax(38px, 1fr));
+  gap: 8px;
+}
+
+.gsCell {
+  border-radius: 8px;
+  border: 1px solid rgba(241, 247, 255, 0.85);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(232, 243, 255, 0.3));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    0 1px 2px rgba(58, 81, 124, 0.1);
+}
+
+.gsSlot {
+  z-index: 2;
+  border-radius: 8px;
+  margin: 4px;
+  border: 0;
+  cursor: pointer;
+  box-shadow:
+    inset 0 8px 12px rgba(255, 255, 255, 0.25),
+    0 6px 12px rgba(32, 51, 88, 0.24);
+}
+
+.gsSlot.isBlue {
+  background: linear-gradient(180deg, #2f86ff, #1f5ce0);
+}
+.gsSlot.isRed {
+  background: linear-gradient(180deg, #ff6f4b, #e64b33);
+}
+.gsSlot.isOrange {
+  background: linear-gradient(180deg, #ffba49, #f29d2f);
+}
+.gsSlot.isGreen {
+  background: linear-gradient(180deg, #37c981, #239e61);
+}
+.gsSlot.isLight {
+  background: linear-gradient(180deg, #80afff, #6e96ec);
+}
+
+.gsSlot.isMuted {
+  opacity: 0.22;
+  filter: grayscale(0.45);
+}
+
+.gsPanel {
+  border-radius: 24px;
+  padding: clamp(14px, 1.8vw, 20px);
+  background:
+    linear-gradient(170deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.74)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(236, 244, 255, 0.35));
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 25px 35px rgba(69, 87, 129, 0.16);
+  display: flex;
+  flex-direction: column;
+}
+
+.gsPanel.isHidden {
+  display: none;
+}
+
+.gsPanelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.gsPanelHeader h2 {
+  margin: 0;
+  font-size: clamp(20px, 1.5vw, 24px);
+  color: #1e2d47;
+}
+
+.gsClose {
+  border: 0;
+  background: transparent;
+  font-size: 24px;
+  line-height: 1;
+  color: #2a3a59;
+  cursor: pointer;
+}
+
+.gsTabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.gsTabs button {
+  border: 1px solid rgba(101, 124, 175, 0.28);
+  background: rgba(255, 255, 255, 0.52);
+  color: #2c3d60;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.gsTabs .isActive {
+  background: #263856;
+  color: #f2f5ff;
+}
+
+.gsZoneRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #334667;
+  margin-bottom: 10px;
+}
+
+.gsGear {
+  font-size: 16px;
+}
+
+.gsNote {
+  margin: 0;
+  color: #314566;
+  line-height: 1.5;
+  font-size: 12px;
+}
+
+.gsCTA {
+  margin-top: auto;
+  border: 0;
+  border-radius: 14px;
+  padding: 16px 18px;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  background: linear-gradient(180deg, #2d84ff, #1c58e2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 14px 24px rgba(35, 84, 190, 0.3);
+}
+
+.gsCTA.isSuccess {
+  background: linear-gradient(180deg, #2ebf7f, #1f9e67);
+}
+
+@media (max-width: 980px) {
+  .gsShell {
+    grid-template-columns: 1fr;
+  }
+
+  .gsCTA {
+    margin-top: 18px;
+  }
+}
+
